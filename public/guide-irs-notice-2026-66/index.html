@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Complete Plain-English Guide to 2027 401(k) Limits (IRS Notice 2026-66)</title>
+  <meta name="description" content="Plain-English 2027 401(k) guide covering IRS Notice 2026-66 limits ($25,500 / $34,000 / $37,250), the $155,000 Mandatory Roth Catch-Up rule, employer match true-up traps, and Solo 401(k) planning." />
+  <link rel="canonical" href="https://max401k-2027.max401k-2027.workers.dev/guide-irs-notice-2026-66/" />
+  <meta property="og:title" content="Complete Plain-English Guide to 2027 401(k) Limits (IRS Notice 2026-66)" />
+  <meta property="og:description" content="Plain-English 2027 401(k) guide covering IRS Notice 2026-66 limits ($25,500 / $34,000 / $37,250), the $155,000 Mandatory Roth Catch-Up rule, employer match true-up traps, and Solo 401(k) planning." />
+  <meta property="og:url" content="https://max401k-2027.max401k-2027.workers.dev/guide-irs-notice-2026-66/" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --fg: #18181b;
+  --muted: #52525b;
+  --accent: #047857;
+  --accent-bg: #ecfdf5;
+  --accent-border: #a7f3d0;
+  --warn-fg: #92400e;
+  --warn-bg: #fffbeb;
+  --danger-fg: #991b1b;
+  --danger-bg: #fef2f2;
+  --border: rgba(24, 24, 27, 0.10);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+code, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 20px 20px 72px; }
+header.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px; padding-bottom: 16px; margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fg); font-size: 16px; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.nav a { color: var(--muted); padding: 6px 10px; border-radius: 8px; transition: background .15s ease, color .15s ease; }
+.nav a:hover, .nav a.active { color: var(--fg); background: var(--surface-2); text-decoration: none; font-weight: 600; }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.16; letter-spacing: -0.025em; margin: 10px 0 12px; color: var(--fg); }
+h2 { font-size: 21px; letter-spacing: -0.015em; margin: 0 0 12px; color: var(--fg); }
+h3 { font-size: 16px; margin: 16px 0 8px; color: var(--fg); }
+.lead { color: var(--muted); font-size: 16px; max-width: 760px; margin: 0 0 24px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: var(--accent-bg); color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+.badge-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #fde68a; }
+.badge-danger { background: var(--danger-bg); color: var(--danger-fg); border-color: #fecaca; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; box-shadow: 0 1px 2px rgba(24,24,27,0.04);
+}
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+.span-8 { grid-column: span 8; }
+.span-4 { grid-column: span 4; }
+.span-12 { grid-column: span 12; }
+@media (max-width: 840px) { .span-7, .span-5, .span-6, .span-8, .span-4 { grid-column: span 12; } }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+input[type="number"], select {
+  width: 100%; background: var(--bg); color: var(--fg); border: 1px solid rgba(24,24,27,0.16);
+  border-radius: 10px; padding: 10px 12px; font-size: 15px; font-family: inherit;
+}
+.kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+@media (max-width: 640px) { .kpi-row { grid-template-columns: 1fr; } }
+.kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
+.kpi .val { font-size: 24px; font-weight: 700; margin-top: 4px; font-family: "JetBrains Mono", monospace; color: var(--fg); }
+.alert { padding: 14px 16px; border-radius: 12px; font-size: 14px; margin: 14px 0; border: 1px solid; }
+.alert-danger { background: var(--danger-bg); color: var(--danger-fg); border-color: #fecaca; }
+.alert-ok { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+.alert-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #fde68a; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--fg);
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { background: #e4e4e7; color: #18181b; text-decoration: none; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: #047857; color: #ffffff; border-color: transparent; }
+.btn-primary:hover { background: #065f46; color: #ffffff; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); background: var(--bg); }
+.prose p { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+.prose ul { color: var(--muted); padding-left: 20px; margin: 0 0 14px; font-size: 15px; }
+.prose li { margin-bottom: 6px; }
+footer {
+  margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+  font-size: 13px; color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 15V9"/><path d="M12 15v-4"/><path d="M16 15V7"/></svg><span>Max401k 2027</span></a>
+      <nav class="nav" aria-label="Primary navigation"><a href="/" class="">2027 401(k) Planner</a>
+<a href="/roth-catch-up-155k/" class="">$155k Roth Rule</a>
+<a href="/super-catch-up-60-63/" class="">Age 60–63 Super</a>
+<a href="/solo-401k-2027/" class="">Solo 401(k)</a>
+<a href="/2027-tax-brackets/" class="">2027 Tax Brackets</a>
+<a href="/guide-irs-notice-2026-66/" class="active">IRS Notice Guide</a></nav>
+    </header>
+    <main>
+
+      <span class="badge">Editorial Reference · IRS Notice 2026-66 &amp; SECURE 2.0</span>
+      <h1>Complete Plain-English Guide to 2027 401(k) Changes (IRS Notice 2026-66)</h1>
+      <p class="lead">Everything W-2 employees, high earners aged 50+, ages 60–63 near-retirees, and self-employed Solo 401(k) owners need to update in their payroll portals before January 1, 2027.</p>
+      <article class="card prose">
+        <h2>1. Summary of Official 2027 Contribution Increases</h2>
+        <p>In November 2026, the IRS released Notice 2026-66 updating cost-of-living adjustments across qualified retirement plans for the 2027 tax year:</p>
+        <ul>
+          <li><strong>Elective Deferral Limit (401(k), 403(b), Governmental 457, TSP):</strong> Increases from $24,500 (2026) to <strong>$25,500</strong> in 2027 (+$1,000).</li>
+          <li><strong>Standard Age 50+ Catch-Up (Ages 50–59 and 64+):</strong> Increases from $8,000 to <strong>$8,500</strong>, raising combined employee deferrals to <strong>$34,000</strong>.</li>
+          <li><strong>SECURE 2.0 Super Catch-Up (Ages 60, 61, 62, 63):</strong> Increases from $11,250 to <strong>$11,750</strong>, allowing up to <strong>$37,250</strong> in employee contributions.</li>
+          <li><strong>Total Defined Contribution 415(c) Limit:</strong> Increases from $72,000 to <strong>$75,000</strong> (combined employee + employer match + after-tax/profit-sharing, before adding catch-up contributions).</li>
+          <li><strong>Mandatory Roth Catch-Up Wage Threshold:</strong> Indexed to <strong>$155,000</strong> in prior-year (2026) FICA wages from the sponsoring employer.</li>
+        </ul>
+
+        <h2>2. Avoiding the Employer Match True-Up Trap</h2>
+        <p>A surprisingly common error among diligent savers is raising their January 401(k) deferral percentage to 25%–40% to "get money in the market faster." Unless your Summary Plan Description (SPD) explicitly guarantees an annual employer match <strong>true-up</strong>, most plans match only up to a fixed percentage (for example, 4% or 5%) of <em>each individual paycheck</em> where you make a deferral.</p>
+        <p>Once your year-to-date employee contributions hit $25,500 (or $34,000 / $37,250), payroll automatically shuts off employee deferrals for the remaining pay periods—causing per-paycheck employer matching to drop to $0. Use our <a href="/">2027 401(k) Paycheck Calculator</a> to find the exact percentage that lands on your final December 2027 paycheck.</p>
+
+        <h2>3. Navigating the $155,000 Mandatory Roth Catch-Up Rule</h2>
+        <p>Under Section 603 of SECURE 2.0, employees whose prior-year FICA wages (W-2 Box 3) with the current employer exceeded $155,000 must designate 100% of their catch-up contributions ($8,500 or $11,750) as Roth (after-tax). Three crucial practical details:</p>
+        <ul>
+          <li><strong>Deemed Roth Elections:</strong> Many major recordkeepers (Fidelity, Vanguard, Empower, Principal) automatically "spill over" contributions above $25,500 into a Roth catch-up bucket for high earners. Verify your election screen in December so you aren't caught off guard by smaller late-year paychecks.</li>
+          <li><strong>Employer Plan Must Offer Roth:</strong> If a workplace 401(k) plan does not offer a Roth contribution feature at all, high-earning employees above $155,000 cannot make any catch-up contributions in that plan.</li>
+          <li><strong>Why Roth Catch-Ups Are Not Always Bad News:</strong> While you pay marginal tax upfront today, Roth 401(k) funds are exempt from Required Minimum Distributions (RMDs) during your lifetime under SECURE 2.0 and compound 100% tax-free. Model both outcomes in our <a href="/roth-catch-up-155k/">$155k Roth Catch-Up Calculator</a>.</li>
+        </ul>
+
+        <h2>4. Year-End Action Checklist (Before Paycheck #1 of 2027)</h2>
+        <ul>
+          <li>Check your final 2026 pay stub for YTD Social Security / FICA wages (compare against $155,000).</li>
+          <li>Confirm in your plan's SPD whether your employer offers an annual match true-up.</li>
+          <li>Divide your 2027 target ($25,500, $34,000, or $37,250) by your 2027 salary and update your HR portal percentage before the first January payroll cutoff.</li>
+          <li>If you earn freelance or S-Corp income, calculate your separate employer profit-sharing ceiling in our <a href="/solo-401k-2027/">2027 Solo 401(k) Calculator</a>.</li>
+        </ul>
+      </article>
+    
+    </main>
+    <footer>
+      <span>© 2026–2027 Max401k 2027 · Independent Educational Calculators Built on IRS Notice 2026-66</span>
+      <span>
+        <a href="/about/">About</a> ·
+        <a href="/contact/">Contact</a> ·
+        <a href="/privacy/">Privacy Policy</a> ·
+        <a href="/disclaimer/">Financial Disclaimer</a>
+      </span>
+    </footer>
+  </div>
+
+</body>
+</html>

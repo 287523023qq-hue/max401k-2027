@@ -1,0 +1,11 @@
+# Max401k 2027 — Official IRS Notice 2026-66 Retirement & Tax Calculators
+
+> Privacy-first, deterministic calculators for 2027 US 401(k) limits ($25,500 standard, $34,000 age 50+, $37,250 ages 60–63), the $155,000 Mandatory Roth Catch-Up FICA rule, Employer Match True-Up traps, and $75,000/$86,750 Solo 401(k) planning.
+
+## Tools & Guides
+- [2027 401(k) Paycheck & Match True-Up Calculator](https://max401k-2027.max401k-2027.workers.dev/)
+- [2027 Mandatory $155k Roth Catch-Up Tax Impact Calculator](https://max401k-2027.max401k-2027.workers.dev/roth-catch-up-155k/)
+- [2027 Age 60–63 Super Catch-Up ($11,750) Optimizer](https://max401k-2027.max401k-2027.workers.dev/super-catch-up-60-63/)
+- [2027 Solo 401(k) Self-Employed Calculator ($75,000 / $86,750)](https://max401k-2027.max401k-2027.workers.dev/solo-401k-2027/)
+- [2027 Federal Income Tax Brackets Calculator](https://max401k-2027.max401k-2027.workers.dev/2027-tax-brackets/)
+- [Plain-English Guide to IRS Notice 2026-66](https://max401k-2027.max401k-2027.workers.dev/guide-irs-notice-2026-66/)

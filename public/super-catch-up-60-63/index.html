@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 Age 60–63 Super Catch-Up ($11,750 / $37,250) Calculator</title>
+  <meta name="description" content="Calculate your 2027 SECURE 2.0 Super Catch-Up limit ($11,750 catch-up, $37,250 total) for ages 60–63, project your 4-year compounding bonus, and avoid the age-64 cliff." />
+  <link rel="canonical" href="https://max401k-2027.max401k-2027.workers.dev/super-catch-up-60-63/" />
+  <meta property="og:title" content="2027 Age 60–63 Super Catch-Up ($11,750 / $37,250) Calculator" />
+  <meta property="og:description" content="Calculate your 2027 SECURE 2.0 Super Catch-Up limit ($11,750 catch-up, $37,250 total) for ages 60–63, project your 4-year compounding bonus, and avoid the age-64 cliff." />
+  <meta property="og:url" content="https://max401k-2027.max401k-2027.workers.dev/super-catch-up-60-63/" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --fg: #18181b;
+  --muted: #52525b;
+  --accent: #047857;
+  --accent-bg: #ecfdf5;
+  --accent-border: #a7f3d0;
+  --warn-fg: #92400e;
+  --warn-bg: #fffbeb;
+  --danger-fg: #991b1b;
+  --danger-bg: #fef2f2;
+  --border: rgba(24, 24, 27, 0.10);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+code, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 20px 20px 72px; }
+header.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px; padding-bottom: 16px; margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fg); font-size: 16px; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.nav a { color: var(--muted); padding: 6px 10px; border-radius: 8px; transition: background .15s ease, color .15s ease; }
+.nav a:hover, .nav a.active { color: var(--fg); background: var(--surface-2); text-decoration: none; font-weight: 600; }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.16; letter-spacing: -0.025em; margin: 10px 0 12px; color: var(--fg); }
+h2 { font-size: 21px; letter-spacing: -0.015em; margin: 0 0 12px; color: var(--fg); }
+h3 { font-size: 16px; margin: 16px 0 8px; color: var(--fg); }
+.lead { color: var(--muted); font-size: 16px; max-width: 760px; margin: 0 0 24px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: var(--accent-bg); color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+.badge-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #fde68a; }
+.badge-danger { background: var(--danger-bg); color: var(--danger-fg); border-color: #fecaca; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; box-shadow: 0 1px 2px rgba(24,24,27,0.04);
+}
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+.span-8 { grid-column: span 8; }
+.span-4 { grid-column: span 4; }
+.span-12 { grid-column: span 12; }
+@media (max-width: 840px) { .span-7, .span-5, .span-6, .span-8, .span-4 { grid-column: span 12; } }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+input[type="number"], select {
+  width: 100%; background: var(--bg); color: var(--fg); border: 1px solid rgba(24,24,27,0.16);
+  border-radius: 10px; padding: 10px 12px; font-size: 15px; font-family: inherit;
+}
+.kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+@media (max-width: 640px) { .kpi-row { grid-template-columns: 1fr; } }
+.kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
+.kpi .val { font-size: 24px; font-weight: 700; margin-top: 4px; font-family: "JetBrains Mono", monospace; color: var(--fg); }
+.alert { padding: 14px 16px; border-radius: 12px; font-size: 14px; margin: 14px 0; border: 1px solid; }
+.alert-danger { background: var(--danger-bg); color: var(--danger-fg); border-color: #fecaca; }
+.alert-ok { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+.alert-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #fde68a; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--fg);
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { background: #e4e4e7; color: #18181b; text-decoration: none; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: #047857; color: #ffffff; border-color: transparent; }
+.btn-primary:hover { background: #065f46; color: #ffffff; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); background: var(--bg); }
+.prose p { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+.prose ul { color: var(--muted); padding-left: 20px; margin: 0 0 14px; font-size: 15px; }
+.prose li { margin-bottom: 6px; }
+footer {
+  margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+  font-size: 13px; color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 15V9"/><path d="M12 15v-4"/><path d="M16 15V7"/></svg><span>Max401k 2027</span></a>
+      <nav class="nav" aria-label="Primary navigation"><a href="/" class="">2027 401(k) Planner</a>
+<a href="/roth-catch-up-155k/" class="">$155k Roth Rule</a>
+<a href="/super-catch-up-60-63/" class="active">Age 60–63 Super</a>
+<a href="/solo-401k-2027/" class="">Solo 401(k)</a>
+<a href="/2027-tax-brackets/" class="">2027 Tax Brackets</a>
+<a href="/guide-irs-notice-2026-66/" class="">IRS Notice Guide</a></nav>
+    </header>
+    <main>
+
+      <span class="badge">SECURE 2.0 Special Window · 2027 Limit: $11,750 ($37,250 Total)</span>
+      <h1>2027 Age 60–63 Super Catch-Up ($11,750) 4-Year Window Optimizer</h1>
+      <p class="lead">Workers turning ages 60, 61, 62, or 63 during calendar year 2027 unlock a special $11,750 Super Catch-Up limit ($3,250 above the standard $8,500 catch-up), allowing $37,250 in employee deferrals. Note the age-64 cliff: the limit drops back down at age 64.</p>
+
+      <div class="bento">
+        <section class="card span-7">
+          <h2>Project Your 4-Year Super Catch-Up Advantage</h2>
+          <div class="form-grid">
+            <div><label for="s-age">Age Turning in 2027</label><select id="s-age"><option value="60" selected>60 (4 full super years left: 60–63)</option><option value="61">61 (3 super years left: 61–63)</option><option value="62">62 (2 super years left: 62–63)</option><option value="63">63 (1 final super year: 63 only!)</option><option value="64">64 (Reverts to $8,500 standard catch-up)</option></select></div>
+            <div><label for="s-rate">Assumed Annual Investment Return (%)</label><input id="s-rate" type="number" min="1" max="12" step="0.5" value="7" /></div>
+            <div><label for="s-hold">Years Compounded Until Withdrawal</label><input id="s-hold" type="number" min="1" max="30" value="15" /></div>
+            <div><label for="s-sal">2027 Annual Salary ($)</label><input id="s-sal" type="number" step="1000" value="190000" /></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="lbl">2027 Max Employee Deferral</div><div class="val" id="sk-max">—</div></div>
+            <div class="kpi"><div class="lbl">Extra Bonus Space Remaining (60–63)</div><div class="val" id="sk-extra" style="color:var(--accent);">—</div></div>
+            <div class="kpi"><div class="lbl">Projected Future Value of Bonus Space</div><div class="val" id="sk-fv">—</div></div>
+          </div>
+          <div id="sk-note"></div>
+        </section>
+
+        <aside class="card span-5 prose">
+          <h2>Critical Rules for Ages 60–63 in 2027</h2>
+          <ul>
+            <li><strong>Calendar-Year Birthday Rule:</strong> Eligibility depends on the age you attain by <strong>December 31, 2027</strong>. If you turn 60 on December 31, 2027, you qualify for the entire $11,750 Super Catch-Up starting January 1, 2027.</li>
+            <li><strong>The Age-64 Step-Down:</strong> If you turn 64 at any point in 2027, your catch-up drops back to the standard $8,500 ($34,000 total). Update payroll percentages accordingly so payroll systems don't miscalculate.</li>
+            <li><strong>Plan Adoption Check:</strong> Confirm in your HR benefits portal that your employer's plan administrator enabled SECURE 2.0 higher catch-up elections for 2027.</li>
+          </ul>
+          <p><a class="btn" href="/roth-catch-up-155k/">Check if $155k Roth Rule Applies →</a></p>
+        </aside>
+      </div>
+
+      <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const el = k => document.getElementById(k);
+        const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+        function render() {
+          const age = Number(el('s-age').value);
+          const rate = Number(el('s-rate').value) / 100;
+          const hold = Number(el('s-hold').value);
+          const sal = Math.max(1, Number(el('s-sal').value));
+          const lim = Max401k2027.getAgeCatchUpLimit2027(age);
+          const superYears = age >= 60 && age <= 63 ? (64 - age) : 0;
+          const bonusPerYr = 3250; // $11,750 - $8,500
+          const totalExtra = superYears * bonusPerYr;
+          let fv = 0;
+          for (let y = 0; y < superYears; y++) fv += bonusPerYr * Math.pow(1 + rate, Math.max(1, hold - y));
+          el('sk-max').textContent = fmt(lim.totalEmployeeLimit);
+          el('sk-extra').textContent = fmt(totalExtra);
+          el('sk-fv').textContent = fmt(fv);
+          const pct = ((lim.totalEmployeeLimit / sal) * 100).toFixed(2);
+          el('sk-note').innerHTML = superYears > 0
+            ? `<div class="alert alert-ok"><strong>2027 Action Target:</strong> Set your 401(k) deferral to approximately <strong>${pct}%</strong> ($${Math.round(lim.totalEmployeeLimit/26).toLocaleString()} biweekly) to capture the full $37,250 limit across ${superYears} remaining super catch-up year(s).</div>`
+            : `<div class="alert alert-warn"><strong>Age 64 Step-Down Active:</strong> At age 64, your catch-up reverts from $11,750 to $8,500 ($34,000 total employee deferral, ~${pct}% of salary).</div>`;
+        }
+        ['s-age','s-rate','s-hold','s-sal'].forEach(k => el(k).addEventListener('input', render));
+        render();
+      });
+      </script>
+    
+    </main>
+    <footer>
+      <span>© 2026–2027 Max401k 2027 · Independent Educational Calculators Built on IRS Notice 2026-66</span>
+      <span>
+        <a href="/about/">About</a> ·
+        <a href="/contact/">Contact</a> ·
+        <a href="/privacy/">Privacy Policy</a> ·
+        <a href="/disclaimer/">Financial Disclaimer</a>
+      </span>
+    </footer>
+  </div>
+  <script src="/calc2027.js"></script>
+</body>
+</html>
