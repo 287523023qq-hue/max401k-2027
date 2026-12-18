@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 Roth IRA Phase-Out ($158k–$173k / $250k–$260k) & Backdoor Pro-Rata Calculator</title>
+  <meta name="description" content="Check 2027 Roth IRA income limits ($7,500 / $8,600 age 50+) and calculate IRS Form 8606 Backdoor Roth Pro-Rata tax exposure instantly." />
+  <link rel="canonical" href="https://max401k-2027.max401k-2027.workers.dev/roth-ira-backdoor-2027/" />
+  <meta property="og:title" content="2027 Roth IRA Phase-Out ($158k–$173k / $250k–$260k) & Backdoor Pro-Rata Calculator" />
+  <meta property="og:description" content="Check 2027 Roth IRA income limits ($7,500 / $8,600 age 50+) and calculate IRS Form 8606 Backdoor Roth Pro-Rata tax exposure instantly." />
+  <meta property="og:url" content="https://max401k-2027.max401k-2027.workers.dev/roth-ira-backdoor-2027/" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --fg: #18181b;
+  --muted: #52525b;
+  --accent: #047857;
+  --accent-bg: #ecfdf5;
+  --accent-border: #a7f3d0;
+  --warn-fg: #92400e;
+  --warn-bg: #fffbeb;
+  --danger-fg: #991b1b;
+  --danger-bg: #fef2f2;
+  --border: rgba(24, 24, 27, 0.10);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+code, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 20px 20px 72px; }
+header.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px; padding-bottom: 16px; margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fg); font-size: 16px; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.nav a { color: var(--muted); padding: 6px 10px; border-radius: 8px; transition: background .15s ease, color .15s ease; }
+.nav a:hover, .nav a.active { color: var(--fg); background: var(--surface-2); text-decoration: none; font-weight: 600; }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.16; letter-spacing: -0.025em; margin: 10px 0 12px; color: var(--fg); }
+h2 { font-size: 21px; letter-spacing: -0.015em; margin: 0 0 12px; color: var(--fg); }
+h3 { font-size: 16px; margin: 16px 0 8px; color: var(--fg); }
+.lead { color: var(--muted); font-size: 16px; max-width: 760px; margin: 0 0 24px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: var(--accent-bg); color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+.badge-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #fde68a; }
+.badge-danger { background: var(--danger-bg); color: var(--danger-fg); border-color: #fecaca; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; box-shadow: 0 1px 2px rgba(24,24,27,0.04);
+}
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+.span-8 { grid-column: span 8; }
+.span-4 { grid-column: span 4; }
+.span-12 { grid-column: span 12; }
+@media (max-width: 840px) { .span-7, .span-5, .span-6, .span-8, .span-4 { grid-column: span 12; } }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+input[type="number"], select {
+  width: 100%; background: var(--bg); color: var(--fg); border: 1px solid rgba(24,24,27,0.16);
+  border-radius: 10px; padding: 10px 12px; font-size: 15px; font-family: inherit;
+}
+.kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+@media (max-width: 640px) { .kpi-row { grid-template-columns: 1fr; } }
+.kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
+.kpi .val { font-size: 24px; font-weight: 700; margin-top: 4px; font-family: "JetBrains Mono", monospace; color: var(--fg); }
+.alert { padding: 14px 16px; border-radius: 12px; font-size: 14px; margin: 14px 0; border: 1px solid; }
+.alert-danger { background: var(--danger-bg); color: var(--danger-fg); border-color: #fecaca; }
+.alert-ok { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+.alert-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #fde68a; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--fg);
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { background: #e4e4e7; color: #18181b; text-decoration: none; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: #047857; color: #ffffff; border-color: transparent; }
+.btn-primary:hover { background: #065f46; color: #ffffff; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); background: var(--bg); }
+.prose p { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+.prose ul { color: var(--muted); padding-left: 20px; margin: 0 0 14px; font-size: 15px; }
+.prose li { margin-bottom: 6px; }
+footer {
+  margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+  font-size: 13px; color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 15V9"/><path d="M12 15v-4"/><path d="M16 15V7"/></svg><span>Max401k 2027</span></a>
+      <nav class="nav" aria-label="Primary navigation"><a href="/" class="">401(k) Planner</a>
+<a href="/roth-catch-up-155k/" class="">$155k Roth</a>
+<a href="/super-catch-up-60-63/" class="">60–63 Super</a>
+<a href="/solo-401k-2027/" class="">Solo 401(k)</a>
+<a href="/roth-ira-backdoor-2027/" class="active">Roth IRA</a>
+<a href="/hsa-2027/" class="">2027 HSA</a>
+<a href="/403b-457b-double-dip-2027/" class="">403(b)+457</a>
+<a href="/2027-tax-brackets/" class="">Tax Brackets</a></nav>
+    </header>
+    <main>
+
+      <span class="badge">2027 IRA Limit: $7,500 ($8,600 Age 50+) · Phase-Out: $158k–$173k / $250k–$260k</span>
+      <h1>2027 Roth IRA Income Limit &amp; Backdoor Roth Pro-Rata Calculator</h1>
+      <p class="lead">Check your exact 2027 direct Roth IRA eligibility under the updated IRS MAGI phase-out ranges ($158,000–$173,000 Single/HoH; $250,000–$260,000 Married Filing Jointly) and calculate any IRS Form 8606 Pro-Rata tax trap before executing a Backdoor Roth conversion.</p>
+      <div class="bento">
+        <section class="card span-7">
+          <h2>Check Your 2027 Roth IRA &amp; Pro-Rata Exposure</h2>
+          <div class="form-grid">
+            <div><label for="i-st">2027 Filing Status</label><select id="i-st"><option value="single">Single / Head of Household ($158k–$173k)</option><option value="mfj">Married Filing Jointly ($250k–$260k)</option><option value="mfs">Married Filing Separately ($0–$10k)</option></select></div>
+            <div><label for="i-magi">2027 Estimated MAGI ($)</label><input id="i-magi" type="number" step="1000" value="185000" /></div>
+            <div><label for="i-age">Age at End of 2027</label><input id="i-age" type="number" min="18" max="85" value="42" /></div>
+            <div><label for="i-pre">Existing Pre-Tax Traditional / Rollover / SEP IRA Balance ($)</label><input id="i-pre" type="number" min="0" step="1000" value="0" /></div>
+          </div>
+          <div id="i-alert"></div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="lbl">2027 Max IRA Limit</div><div class="val" id="ik-max">—</div></div>
+            <div class="kpi"><div class="lbl">Direct Roth IRA Allowed</div><div class="val" id="ik-dir" style="color:var(--accent);">—</div></div>
+            <div class="kpi"><div class="lbl">Backdoor Pro-Rata Taxable %</div><div class="val" id="ik-pr">—</div></div>
+          </div>
+        </section>
+        <aside class="card span-5 prose">
+          <h2>How to Avoid the Form 8606 Pro-Rata Trap</h2>
+          <ul>
+            <li><strong>The $0 Pre-Tax IRA Rule:</strong> The IRS aggregates <em>all</em> Traditional, Rollover, SEP, and SIMPLE IRA balances on December 31 of the conversion year (your workplace 401(k) does <strong>not</strong> count).</li>
+            <li><strong>Clean Fix — Reverse Rollover:</strong> If you hold an old Rollover IRA, check whether your current employer 401(k) accepts incoming IRA rollovers ("reverse rollover") before December 31, 2027 to zero out your pre-tax IRA balance and unlock a tax-free Backdoor Roth.</li>
+            <li><strong>2027 Catch-Up Increase:</strong> The IRA age 50+ catch-up rises to <strong>$1,100</strong> in 2027, making the combined age 50+ IRA cap <strong>$8,600</strong>.</li>
+          </ul>
+        </aside>
+      </div>
+      <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const el = k => document.getElementById(k);
+        const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+        function render() {
+          const r = Max401k2027.calcRothIra2027({
+            filingStatus: el('i-st').value, magi: Number(el('i-magi').value),
+            age: Number(el('i-age').value), existingPreTaxIraBalance: Number(el('i-pre').value), marginalTaxRatePct: 24,
+          });
+          el('ik-max').textContent = fmt(r.maxContribution);
+          el('ik-dir').textContent = fmt(r.directAllowed);
+          el('ik-pr').textContent = r.taxableConversionPct.toFixed(1) + '%';
+          if (r.directAllowed === r.maxContribution) {
+            el('i-alert').innerHTML = `<div class="alert alert-ok"><strong>Full Direct Roth IRA Eligible:</strong> Your MAGI (${fmt(r.magi)}) is below the ${fmt(r.phaseOutStart)} phase-out start. You can contribute the full ${fmt(r.maxContribution)} directly.</div>`;
+          } else if (r.proRataClean) {
+            el('i-alert').innerHTML = `<div class="alert alert-ok"><strong>Clean Backdoor Roth Eligible:</strong> Direct limit is ${fmt(r.directAllowed)}, and with $0 existing pre-tax IRA balances, a ${fmt(r.maxContribution)} Backdoor Roth conversion has <strong>0% Pro-Rata tax drag</strong>.</div>`;
+          } else {
+            el('i-alert').innerHTML = `<div class="alert alert-danger"><strong>Form 8606 Pro-Rata Warning:</strong> With ${fmt(r.existingPreTaxIraBalance)} in existing pre-tax IRAs, <strong>${r.taxableConversionPct.toFixed(1)}%</strong> (${fmt(r.taxableConversionDollars)}) of a ${fmt(r.maxContribution)} Backdoor Roth conversion will be taxable (~${fmt(r.estimatedProRataTax)} at 24%). Consider a reverse rollover into your 401(k) first.</div>`;
+          }
+        }
+        ['i-st','i-magi','i-age','i-pre'].forEach(k => el(k).addEventListener('input', render));
+        render();
+      });
+      </script>
+    
+    </main>
+    <footer>
+      <span>© 2026–2027 Max401k 2027 · Independent Educational Calculators Built on IRS Notice 2026-66</span>
+      <span>
+        <a href="/about/">About</a> ·
+        <a href="/contact/">Contact</a> ·
+        <a href="/privacy/">Privacy Policy</a> ·
+        <a href="/disclaimer/">Financial Disclaimer</a>
+      </span>
+    </footer>
+  </div>
+  <script src="/calc2027.js"></script>
+</body>
+</html>

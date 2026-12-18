@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 HSA Contribution Limit ($4,500 / $9,000 / $10,000) & Tax Savings Calculator</title>
+  <meta name="description" content="Official IRS Rev. Proc. 2026-24 HSA calculator for 2027. Subtract employer contributions, compute payroll FICA 7.65% savings, and project 20-year tax-free growth." />
+  <link rel="canonical" href="https://max401k-2027.max401k-2027.workers.dev/hsa-2027/" />
+  <meta property="og:title" content="2027 HSA Contribution Limit ($4,500 / $9,000 / $10,000) & Tax Savings Calculator" />
+  <meta property="og:description" content="Official IRS Rev. Proc. 2026-24 HSA calculator for 2027. Subtract employer contributions, compute payroll FICA 7.65% savings, and project 20-year tax-free growth." />
+  <meta property="og:url" content="https://max401k-2027.max401k-2027.workers.dev/hsa-2027/" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --fg: #18181b;
+  --muted: #52525b;
+  --accent: #047857;
+  --accent-bg: #ecfdf5;
+  --accent-border: #a7f3d0;
+  --warn-fg: #92400e;
+  --warn-bg: #fffbeb;
+  --danger-fg: #991b1b;
+  --danger-bg: #fef2f2;
+  --border: rgba(24, 24, 27, 0.10);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+code, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 20px 20px 72px; }
+header.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px; padding-bottom: 16px; margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fg); font-size: 16px; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.nav a { color: var(--muted); padding: 6px 10px; border-radius: 8px; transition: background .15s ease, color .15s ease; }
+.nav a:hover, .nav a.active { color: var(--fg); background: var(--surface-2); text-decoration: none; font-weight: 600; }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.16; letter-spacing: -0.025em; margin: 10px 0 12px; color: var(--fg); }
+h2 { font-size: 21px; letter-spacing: -0.015em; margin: 0 0 12px; color: var(--fg); }
+h3 { font-size: 16px; margin: 16px 0 8px; color: var(--fg); }
+.lead { color: var(--muted); font-size: 16px; max-width: 760px; margin: 0 0 24px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: var(--accent-bg); color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+.badge-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #fde68a; }
+.badge-danger { background: var(--danger-bg); color: var(--danger-fg); border-color: #fecaca; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; box-shadow: 0 1px 2px rgba(24,24,27,0.04);
+}
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+.span-8 { grid-column: span 8; }
+.span-4 { grid-column: span 4; }
+.span-12 { grid-column: span 12; }
+@media (max-width: 840px) { .span-7, .span-5, .span-6, .span-8, .span-4 { grid-column: span 12; } }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+input[type="number"], select {
+  width: 100%; background: var(--bg); color: var(--fg); border: 1px solid rgba(24,24,27,0.16);
+  border-radius: 10px; padding: 10px 12px; font-size: 15px; font-family: inherit;
+}
+.kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+@media (max-width: 640px) { .kpi-row { grid-template-columns: 1fr; } }
+.kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
+.kpi .val { font-size: 24px; font-weight: 700; margin-top: 4px; font-family: "JetBrains Mono", monospace; color: var(--fg); }
+.alert { padding: 14px 16px; border-radius: 12px; font-size: 14px; margin: 14px 0; border: 1px solid; }
+.alert-danger { background: var(--danger-bg); color: var(--danger-fg); border-color: #fecaca; }
+.alert-ok { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+.alert-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #fde68a; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--fg);
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { background: #e4e4e7; color: #18181b; text-decoration: none; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: #047857; color: #ffffff; border-color: transparent; }
+.btn-primary:hover { background: #065f46; color: #ffffff; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); background: var(--bg); }
+.prose p { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+.prose ul { color: var(--muted); padding-left: 20px; margin: 0 0 14px; font-size: 15px; }
+.prose li { margin-bottom: 6px; }
+footer {
+  margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+  font-size: 13px; color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 15V9"/><path d="M12 15v-4"/><path d="M16 15V7"/></svg><span>Max401k 2027</span></a>
+      <nav class="nav" aria-label="Primary navigation"><a href="/" class="">401(k) Planner</a>
+<a href="/roth-catch-up-155k/" class="">$155k Roth</a>
+<a href="/super-catch-up-60-63/" class="">60–63 Super</a>
+<a href="/solo-401k-2027/" class="">Solo 401(k)</a>
+<a href="/roth-ira-backdoor-2027/" class="">Roth IRA</a>
+<a href="/hsa-2027/" class="active">2027 HSA</a>
+<a href="/403b-457b-double-dip-2027/" class="">403(b)+457</a>
+<a href="/2027-tax-brackets/" class="">Tax Brackets</a></nav>
+    </header>
+    <main>
+
+      <span class="badge">IRS Rev. Proc. 2026-24 · 2027 HSA Limits: $4,500 Individual / $9,000 Family</span>
+      <h1>2027 HSA Contribution Limit &amp; Triple-Tax Savings Calculator</h1>
+      <p class="lead">Calculate your exact remaining 2027 Health Savings Account (HSA) contribution room after employer seed money, plus the extra 7.65% FICA payroll tax bonus you capture by contributing through workplace Section 125 payroll deductions.</p>
+      <div class="bento">
+        <section class="card span-7">
+          <h2>Calculate Your 2027 HSA Room &amp; Tax Savings</h2>
+          <div class="form-grid">
+            <div><label for="h-cov">2027 HDHP Coverage Tier</label><select id="h-cov"><option value="family" selected>Family HDHP ($9,000 base)</option><option value="individual">Self-Only / Individual ($4,500 base)</option></select></div>
+            <div><label for="h-age">Age at End of 2027 (55+ adds $1,000)</label><input id="h-age" type="number" min="18" max="85" value="46" /></div>
+            <div><label for="h-emp">Employer 2027 HSA Contribution ($)</label><input id="h-emp" type="number" min="0" step="100" value="1000" /></div>
+            <div><label for="h-fed">Federal Marginal Tax Bracket (%)</label><input id="h-fed" type="number" min="10" max="37" value="24" /></div>
+            <div><label for="h-st">State Tax Rate (% — 0 if CA/NJ/No-Tax)</label><input id="h-st" type="number" min="0" max="13" step="0.5" value="5" /></div>
+            <div><label for="h-pay">Contributed via Workplace Payroll (Saves 7.65% FICA)?</label><select id="h-pay"><option value="yes" selected>Yes (Payroll Cafeteria Plan)</option><option value="no">No (Direct Bank Deposit)</option></select></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="lbl">Your Max 2027 Contribution</div><div class="val" id="hk-you" style="color:var(--accent);">—</div></div>
+            <div class="kpi"><div class="lbl">Immediate 2027 Tax Saved</div><div class="val" id="hk-tax">—</div></div>
+            <div class="kpi"><div class="lbl">20-Yr Tax-Free Value (7%)</div><div class="val" id="hk-fv">—</div></div>
+          </div>
+          <div id="hk-msg"></div>
+        </section>
+        <aside class="card span-5 prose">
+          <h2>2027 HSA Rules You Must Watch</h2>
+          <ul>
+            <li><strong>Employer Dollars Count Against Your Cap:</strong> Unlike a 401(k) match, employer HSA contributions reduce your personal contribution ceiling dollar-for-dollar. Contributing over $4,500 / $9,000 triggers a 6% annual IRS excess penalty.</li>
+            <li><strong>Age 55+ Catch-Up ($1,000):</strong> Each spouse aged 55+ on a family HDHP can contribute an extra $1,000, but each catch-up must go into that spouse's <em>own</em> separate HSA account.</li>
+            <li><strong>Medicare Cutoff:</strong> Stop HSA contributions 6 months prior to enrolling in Medicare Part A if delaying past age 65 (due to retroactive Part A coverage).</li>
+          </ul>
+        </aside>
+      </div>
+      <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const el = k => document.getElementById(k);
+        const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+        function render() {
+          const r = Max401k2027.calcHsa2027({
+            coverage: el('h-cov').value, age: Number(el('h-age').value),
+            employerContribution: Number(el('h-emp').value), marginalFedPct: Number(el('h-fed').value),
+            stateTaxPct: Number(el('h-st').value), viaPayrollFica: el('h-pay').value === 'yes', yearsInvested: 20, annualReturnPct: 7,
+          });
+          el('hk-you').textContent = fmt(r.yourMaxContribution);
+          el('hk-tax').textContent = fmt(r.immediateTaxSaved);
+          el('hk-fv').textContent = fmt(r.futureValueTaxFree);
+          el('hk-msg').innerHTML = `<div class="alert alert-ok"><strong>2027 Statutory Cap:</strong> ${fmt(r.totalCap)} total (${fmt(r.baseCap)} base + ${fmt(r.catchUp)} age 55+ catch-up). After ${fmt(r.employerContribution)} employer funding, set biweekly payroll HSA deduction to <strong>${fmt(r.yourMaxContribution / 26)} / paycheck</strong> (includes ${fmt(r.ficaBonusSaved)} FICA tax bonus).</div>`;
+        }
+        ['h-cov','h-age','h-emp','h-fed','h-st','h-pay'].forEach(k => el(k).addEventListener('input', render));
+        render();
+      });
+      </script>
+    
+    </main>
+    <footer>
+      <span>© 2026–2027 Max401k 2027 · Independent Educational Calculators Built on IRS Notice 2026-66</span>
+      <span>
+        <a href="/about/">About</a> ·
+        <a href="/contact/">Contact</a> ·
+        <a href="/privacy/">Privacy Policy</a> ·
+        <a href="/disclaimer/">Financial Disclaimer</a>
+      </span>
+    </footer>
+  </div>
+  <script src="/calc2027.js"></script>
+</body>
+</html>

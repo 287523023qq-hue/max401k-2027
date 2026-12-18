@@ -18,6 +18,17 @@
     totalDefinedContribBase: 75000,
     rothCatchUpFicaThreshold: 155000,
     ssWageBaseEstimate2027: 184500,
+    iraBase: 7500,
+    iraCatchUp50: 1100,
+    rothIraPhaseOut: {
+      single: { start: 158000, end: 173000 },
+      hoh: { start: 158000, end: 173000 },
+      mfj: { start: 250000, end: 260000 },
+      mfs: { start: 0, end: 10000 },
+    },
+    hsaIndividual: 4500,
+    hsaFamily: 9000,
+    hsaCatchUp55: 1000,
     standardDeduction: {
       single: 16600,
       mfj: 33200,
@@ -358,6 +369,83 @@
     };
   }
 
+  /**
+   * 2027 Roth IRA Phase-Out ($158k-$173k / $250k-$260k) & Form 8606 Backdoor Pro-Rata Tax Trap Calculator
+   */
+  function calcRothIra2027({ filingStatus = "single", magi = 165000, age = 40, existingPreTaxIraBalance = 0, marginalTaxRatePct = 24 } = {}) {
+    const st = IRS_2027.rothIraPhaseOut[filingStatus] ? filingStatus : "single";
+    const maxContribution = IRS_2027.iraBase + (Number(age) >= 50 ? IRS_2027.iraCatchUp50 : 0);
+    const range = IRS_2027.rothIraPhaseOut[st];
+    const m = Math.max(0, Number(magi) || 0);
+    let directAllowed = maxContribution;
+    let status = "full_direct";
+    if (m >= range.end) {
+      directAllowed = 0;
+      status = "backdoor_needed";
+    } else if (m > range.start) {
+      const ratio = (range.end - m) / (range.end - range.start);
+      // IRS rounds reduced Roth IRA limits up to nearest $10 (minimum $200 if > 0)
+      directAllowed = Math.max(200, Math.ceil((maxContribution * ratio) / 10) * 10);
+      directAllowed = Math.min(maxContribution, directAllowed);
+      status = "partial_phaseout";
+    }
+
+    // Backdoor Roth Form 8606 Pro-Rata Rule if user converts full maxContribution
+    const existingPreTax = Math.max(0, Number(existingPreTaxIraBalance) || 0);
+    const totalIraPool = existingPreTax + maxContribution;
+    const taxableConversionPct = totalIraPool > 0 ? r2((existingPreTax / totalIraPool) * 100) : 0;
+    const taxableConversionDollars = r2(maxContribution * (taxableConversionPct / 100));
+    const estimatedProRataTax = r2(taxableConversionDollars * ((Number(marginalTaxRatePct) || 24) / 100));
+
+    return {
+      filingStatus: st,
+      magi: r2(m),
+      phaseOutStart: range.start,
+      phaseOutEnd: range.end,
+      maxContribution,
+      directAllowed,
+      status,
+      existingPreTaxIraBalance: r2(existingPreTax),
+      taxableConversionPct,
+      taxableConversionDollars,
+      estimatedProRataTax,
+      proRataClean: existingPreTax === 0,
+    };
+  }
+
+  /**
+   * 2027 HSA Triple-Tax-Advantage Calculator (IRS Rev. Proc. 2026-24: $4,500 / $9,000 + $1,000 age 55+)
+   */
+  function calcHsa2027({ coverage = "family", age = 45, employerContribution = 1000, marginalFedPct = 24, stateTaxPct = 5, viaPayrollFica = true, yearsInvested = 20, annualReturnPct = 7 } = {}) {
+    const baseCap = coverage === "individual" ? IRS_2027.hsaIndividual : IRS_2027.hsaFamily;
+    const catchUp = Number(age) >= 55 ? IRS_2027.hsaCatchUp55 : 0;
+    const totalCap = baseCap + catchUp;
+    const empContrib = Math.max(0, Math.min(totalCap, Number(employerContribution) || 0));
+    const yourMaxContribution = r2(totalCap - empContrib);
+    const ficaRate = viaPayrollFica ? 0.0765 : 0;
+    const fedRate = Math.max(0, Number(marginalFedPct) || 0) / 100;
+    const stRate = Math.max(0, Number(stateTaxPct) || 0) / 100;
+    const immediateTaxSaved = r2(yourMaxContribution * (fedRate + stRate + ficaRate));
+    const ficaBonusSaved = r2(yourMaxContribution * ficaRate);
+    const futureValueTaxFree = r2(totalCap * Math.pow(1 + (Number(annualReturnPct) || 7) / 100, Math.max(1, Number(yearsInvested) || 20)));
+    return { coverage, baseCap, catchUp, totalCap, employerContribution: empContrib, yourMaxContribution, immediateTaxSaved, ficaBonusSaved, futureValueTaxFree };
+  }
+
+  /**
+   * 2027 Combined 403(b)/401(k) + Governmental 457(b) Double-Dip Calculator ($51k / $68k / $74.5k!)
+   */
+  function calc403b457b2027({ age = 52, salary = 240000, marginalTaxPct = 32 } = {}) {
+    const lim = getAgeCatchUpLimit2027(age);
+    const plan403bMax = lim.totalEmployeeLimit;
+    const plan457bMax = lim.totalEmployeeLimit;
+    const combinedMax = plan403bMax + plan457bMax;
+    const sal = Math.max(1, Number(salary) || 1);
+    const effectiveCombined = Math.min(combinedMax, sal);
+    const pctOfSalary = r2((effectiveCombined / sal) * 100);
+    const estimatedTaxSaved = r2(effectiveCombined * ((Number(marginalTaxPct) || 32) / 100));
+    return { age: Math.floor(Number(age) || 0), tierLabel: lim.label, plan403bMax, plan457bMax, combinedMax, effectiveCombined, pctOfSalary, estimatedTaxSaved };
+  }
+
   const api = {
     IRS_2027,
     getAgeCatchUpLimit2027,
@@ -365,6 +453,9 @@
     calc401kPlan,
     calcRothCatchUpImpact,
     calcSolo401k2027,
+    calcRothIra2027,
+    calcHsa2027,
+    calc403b457b2027,
   };
 
   if (typeof module !== "undefined" && module.exports) {

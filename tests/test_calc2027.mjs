@@ -75,4 +75,21 @@ assert.equal(tax1.taxableIncome, 12800);
 assert.equal(tax1.totalTax, 1280);
 assert.equal(tax1.marginalRatePercent, 10);
 
+// 7. 2027 Roth IRA Phase-Out ($158k-$173k Single, $7,500 / $8,600) & Pro-Rata Rule
+const rothFull = eng.calcRothIra2027({ filingStatus: "single", magi: 158000, age: 40 });
+assert.equal(rothFull.directAllowed, 7500);
+const rothOut = eng.calcRothIra2027({ filingStatus: "mfj", magi: 265000, age: 52, existingPreTaxIraBalance: 91400 });
+assert.equal(rothOut.directAllowed, 0);
+assert.equal(rothOut.maxContribution, 8600);
+assert.ok(rothOut.taxableConversionPct > 90, "Expected >90% pro-rata taxable ratio with $91.4k existing IRA");
+
+// 8. 2027 HSA (Rev. Proc. 2026-24: $4,500 / $9,000 + $1,000 age 55+)
+const hsaFam55 = eng.calcHsa2027({ coverage: "family", age: 55, employerContribution: 1000 });
+assert.equal(hsaFam55.totalCap, 10000);
+assert.equal(hsaFam55.yourMaxContribution, 9000);
+
+// 9. 2027 403(b) + Governmental 457(b) Double-Dip ($74,500 ages 60-63!)
+const dd61 = eng.calc403b457b2027({ age: 61, salary: 260000, marginalTaxPct: 32 });
+assert.equal(dd61.combinedMax, 74500);
+
 console.log("ALL_MAX401K_2027_TESTS_PASSED");

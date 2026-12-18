@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2027 Combined 403(b) + 457(b) Double-Dip Calculator ($51,000 / $68,000 / $74,500)</title>
+  <meta name="description" content="Calculate your 2027 combined 403(b)/401(k) and governmental 457(b) double-dip retirement limit ($51,000 under 50, $68,000 age 50+, $74,500 ages 60–63)." />
+  <link rel="canonical" href="https://max401k-2027.max401k-2027.workers.dev/403b-457b-double-dip-2027/" />
+  <meta property="og:title" content="2027 Combined 403(b) + 457(b) Double-Dip Calculator ($51,000 / $68,000 / $74,500)" />
+  <meta property="og:description" content="Calculate your 2027 combined 403(b)/401(k) and governmental 457(b) double-dip retirement limit ($51,000 under 50, $68,000 age 50+, $74,500 ages 60–63)." />
+  <meta property="og:url" content="https://max401k-2027.max401k-2027.workers.dev/403b-457b-double-dip-2027/" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --fg: #18181b;
+  --muted: #52525b;
+  --accent: #047857;
+  --accent-bg: #ecfdf5;
+  --accent-border: #a7f3d0;
+  --warn-fg: #92400e;
+  --warn-bg: #fffbeb;
+  --danger-fg: #991b1b;
+  --danger-bg: #fef2f2;
+  --border: rgba(24, 24, 27, 0.10);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+code, .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 20px 20px 72px; }
+header.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px; padding-bottom: 16px; margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fg); font-size: 16px; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+.nav a { color: var(--muted); padding: 6px 10px; border-radius: 8px; transition: background .15s ease, color .15s ease; }
+.nav a:hover, .nav a.active { color: var(--fg); background: var(--surface-2); text-decoration: none; font-weight: 600; }
+h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.16; letter-spacing: -0.025em; margin: 10px 0 12px; color: var(--fg); }
+h2 { font-size: 21px; letter-spacing: -0.015em; margin: 0 0 12px; color: var(--fg); }
+h3 { font-size: 16px; margin: 16px 0 8px; color: var(--fg); }
+.lead { color: var(--muted); font-size: 16px; max-width: 760px; margin: 0 0 24px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: var(--accent-bg); color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+.badge-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #fde68a; }
+.badge-danger { background: var(--danger-bg); color: var(--danger-fg); border-color: #fecaca; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; box-shadow: 0 1px 2px rgba(24,24,27,0.04);
+}
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.span-7 { grid-column: span 7; }
+.span-5 { grid-column: span 5; }
+.span-6 { grid-column: span 6; }
+.span-8 { grid-column: span 8; }
+.span-4 { grid-column: span 4; }
+.span-12 { grid-column: span 12; }
+@media (max-width: 840px) { .span-7, .span-5, .span-6, .span-8, .span-4 { grid-column: span 12; } }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+input[type="number"], select {
+  width: 100%; background: var(--bg); color: var(--fg); border: 1px solid rgba(24,24,27,0.16);
+  border-radius: 10px; padding: 10px 12px; font-size: 15px; font-family: inherit;
+}
+.kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+@media (max-width: 640px) { .kpi-row { grid-template-columns: 1fr; } }
+.kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
+.kpi .val { font-size: 24px; font-weight: 700; margin-top: 4px; font-family: "JetBrains Mono", monospace; color: var(--fg); }
+.alert { padding: 14px 16px; border-radius: 12px; font-size: 14px; margin: 14px 0; border: 1px solid; }
+.alert-danger { background: var(--danger-bg); color: var(--danger-fg); border-color: #fecaca; }
+.alert-ok { background: var(--accent-bg); color: var(--accent); border-color: var(--accent-border); }
+.alert-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #fde68a; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--fg);
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { background: #e4e4e7; color: #18181b; text-decoration: none; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: #047857; color: #ffffff; border-color: transparent; }
+.btn-primary:hover { background: #065f46; color: #ffffff; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); background: var(--bg); }
+.prose p { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+.prose ul { color: var(--muted); padding-left: 20px; margin: 0 0 14px; font-size: 15px; }
+.prose li { margin-bottom: 6px; }
+footer {
+  margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+  font-size: 13px; color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 15V9"/><path d="M12 15v-4"/><path d="M16 15V7"/></svg><span>Max401k 2027</span></a>
+      <nav class="nav" aria-label="Primary navigation"><a href="/" class="">401(k) Planner</a>
+<a href="/roth-catch-up-155k/" class="">$155k Roth</a>
+<a href="/super-catch-up-60-63/" class="">60–63 Super</a>
+<a href="/solo-401k-2027/" class="">Solo 401(k)</a>
+<a href="/roth-ira-backdoor-2027/" class="">Roth IRA</a>
+<a href="/hsa-2027/" class="">2027 HSA</a>
+<a href="/403b-457b-double-dip-2027/" class="active">403(b)+457</a>
+<a href="/2027-tax-brackets/" class="">Tax Brackets</a></nav>
+    </header>
+    <main>
+
+      <span class="badge">Physicians, Faculty &amp; Public Employees · Up to $74,500 Employee Deferral in 2027</span>
+      <h1>2027 Combined 403(b) / 401(k) + Governmental 457(b) Double-Dip Calculator</h1>
+      <p class="lead">Unlike 401(k) and 403(b) plans—which share a single $25,500 IRS ceiling—an eligible <strong>457(b) deferred compensation plan has its own completely separate $25,500 limit</strong> in 2027. Eligible hospital, university, and government workers can legally defer up to <strong>$51,000</strong> (under 50), <strong>$68,000</strong> (50+), or <strong>$74,500</strong> (ages 60–63) in employee payroll deferrals alone.</p>
+      <div class="bento">
+        <section class="card span-7">
+          <h2>Compute Your 2027 Double-Dip Limit &amp; Tax Reduction</h2>
+          <div class="form-grid">
+            <div><label for="d-age">Your Age at End of 2027</label><input id="d-age" type="number" min="22" max="80" value="54" /></div>
+            <div><label for="d-sal">2027 Annual Compensation ($)</label><input id="d-sal" type="number" step="5000" value="240000" /></div>
+            <div><label for="d-tax">Combined Federal + State Marginal Rate (%)</label><input id="d-tax" type="number" min="10" max="50" value="35" /></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="lbl">403(b) / 401(k) Limit</div><div class="val" id="dk-a">—</div></div>
+            <div class="kpi"><div class="lbl">Separate 457(b) Limit</div><div class="val" id="dk-b">—</div></div>
+            <div class="kpi"><div class="lbl">Combined 2027 Max</div><div class="val" id="dk-tot" style="color:var(--accent);">—</div></div>
+          </div>
+          <div id="dk-out"></div>
+        </section>
+        <aside class="card span-5 prose">
+          <h2>Governmental vs. Non-Governmental 457(b) Warning</h2>
+          <ul>
+            <li><strong>Governmental 457(b) (Public Universities / State &amp; City Agencies):</strong> Held in trust for your benefit, eligible for age 50+ ($8,500) and age 60–63 ($11,750) catch-ups, and withdrawable <strong>penalty-free at any age</strong> upon separation from service.</li>
+            <li><strong>Non-Governmental 457(b) (Private Non-Profit Hospitals):</strong> Technically remains an employer asset subject to general creditors until distributed, does <em>not</em> offer standard age-50+ catch-up (only special 3-year pre-retirement catch-up), and often forces fixed distribution elections upon leaving the job. Always verify your plan's SPD!</li>
+          </ul>
+        </aside>
+      </div>
+      <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const el = k => document.getElementById(k);
+        const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+        function render() {
+          const r = Max401k2027.calc403b457b2027({ age: Number(el('d-age').value), salary: Number(el('d-sal').value), marginalTaxPct: Number(el('d-tax').value) });
+          el('dk-a').textContent = fmt(r.plan403bMax);
+          el('dk-b').textContent = fmt(r.plan457bMax);
+          el('dk-tot').textContent = fmt(r.combinedMax);
+          el('dk-out').innerHTML = `<div class="alert alert-ok"><strong>2027 Double-Dip Impact (${r.tierLabel}):</strong> Maxing both plans defers <strong>${fmt(r.effectiveCombined)}</strong> (${r.pctOfSalary}% of pay), cutting your 2027 taxable income and saving an estimated <strong>${fmt(r.estimatedTaxSaved)}</strong> in combined marginal taxes!</div>`;
+        }
+        ['d-age','d-sal','d-tax'].forEach(k => el(k).addEventListener('input', render));
+        render();
+      });
+      </script>
+    
+    </main>
+    <footer>
+      <span>© 2026–2027 Max401k 2027 · Independent Educational Calculators Built on IRS Notice 2026-66</span>
+      <span>
+        <a href="/about/">About</a> ·
+        <a href="/contact/">Contact</a> ·
+        <a href="/privacy/">Privacy Policy</a> ·
+        <a href="/disclaimer/">Financial Disclaimer</a>
+      </span>
+    </footer>
+  </div>
+  <script src="/calc2027.js"></script>
+</body>
+</html>

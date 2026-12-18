@@ -127,12 +127,14 @@ def layout(title: str, desc: str, path_slug: str, active: str, body: str, ld_lis
     ld_html = "\n".join(f'  <script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld_list or []))
     calc_tag = '  <script src="/calc2027.js"></script>' if load_calc else ""
     nav_items = [
-        ("home", "/", "2027 401(k) Planner"),
-        ("roth", "/roth-catch-up-155k/", "$155k Roth Rule"),
-        ("super", "/super-catch-up-60-63/", "Age 60–63 Super"),
+        ("home", "/", "401(k) Planner"),
+        ("roth", "/roth-catch-up-155k/", "$155k Roth"),
+        ("super", "/super-catch-up-60-63/", "60–63 Super"),
         ("solo", "/solo-401k-2027/", "Solo 401(k)"),
-        ("tax", "/2027-tax-brackets/", "2027 Tax Brackets"),
-        ("guide", "/guide-irs-notice-2026-66/", "IRS Notice Guide"),
+        ("ira", "/roth-ira-backdoor-2027/", "Roth IRA"),
+        ("hsa", "/hsa-2027/", "2027 HSA"),
+        ("dd", "/403b-457b-double-dip-2027/", "403(b)+457"),
+        ("tax", "/2027-tax-brackets/", "Tax Brackets"),
     ]
     nav_html = "\n".join(f'<a href="{href}" class="{"active" if active == k else ""}">{lbl}</a>' for k, href, lbl in nav_items)
     return f"""<!doctype html>
@@ -251,6 +253,9 @@ def build_home() -> None:
             <li><a href="/roth-catch-up-155k/">2027 $155k Mandatory Roth Catch-Up Tax Impact →</a></li>
             <li><a href="/super-catch-up-60-63/">Ages 60–63 $11,750 Super Catch-Up Planner →</a></li>
             <li><a href="/solo-401k-2027/">2027 Solo 401(k) $75,000 / $86,750 Calculator →</a></li>
+            <li><a href="/roth-ira-backdoor-2027/">2027 Roth IRA Phase-Out &amp; Backdoor Pro-Rata →</a></li>
+            <li><a href="/hsa-2027/">2027 HSA $4,500 / $9,000 / $10,000 Optimizer →</a></li>
+            <li><a href="/403b-457b-double-dip-2027/">2027 403(b) + 457(b) $74,500 Double-Dip →</a></li>
             <li><a href="/2027-tax-brackets/">2027 Federal Income Tax Brackets Simulator →</a></li>
           </ul>
         </aside>
@@ -753,29 +758,204 @@ def build_guide_and_trust_pages() -> None:
     ))
 
 
+def build_extra_high_cpc_tools() -> None:
+    # 1. 2027 Roth IRA Phase-Out & Backdoor Pro-Rata Calculator
+    ira_body = """
+      <span class="badge">2027 IRA Limit: $7,500 ($8,600 Age 50+) · Phase-Out: $158k–$173k / $250k–$260k</span>
+      <h1>2027 Roth IRA Income Limit &amp; Backdoor Roth Pro-Rata Calculator</h1>
+      <p class="lead">Check your exact 2027 direct Roth IRA eligibility under the updated IRS MAGI phase-out ranges ($158,000–$173,000 Single/HoH; $250,000–$260,000 Married Filing Jointly) and calculate any IRS Form 8606 Pro-Rata tax trap before executing a Backdoor Roth conversion.</p>
+      <div class="bento">
+        <section class="card span-7">
+          <h2>Check Your 2027 Roth IRA &amp; Pro-Rata Exposure</h2>
+          <div class="form-grid">
+            <div><label for="i-st">2027 Filing Status</label><select id="i-st"><option value="single">Single / Head of Household ($158k–$173k)</option><option value="mfj">Married Filing Jointly ($250k–$260k)</option><option value="mfs">Married Filing Separately ($0–$10k)</option></select></div>
+            <div><label for="i-magi">2027 Estimated MAGI ($)</label><input id="i-magi" type="number" step="1000" value="185000" /></div>
+            <div><label for="i-age">Age at End of 2027</label><input id="i-age" type="number" min="18" max="85" value="42" /></div>
+            <div><label for="i-pre">Existing Pre-Tax Traditional / Rollover / SEP IRA Balance ($)</label><input id="i-pre" type="number" min="0" step="1000" value="0" /></div>
+          </div>
+          <div id="i-alert"></div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="lbl">2027 Max IRA Limit</div><div class="val" id="ik-max">—</div></div>
+            <div class="kpi"><div class="lbl">Direct Roth IRA Allowed</div><div class="val" id="ik-dir" style="color:var(--accent);">—</div></div>
+            <div class="kpi"><div class="lbl">Backdoor Pro-Rata Taxable %</div><div class="val" id="ik-pr">—</div></div>
+          </div>
+        </section>
+        <aside class="card span-5 prose">
+          <h2>How to Avoid the Form 8606 Pro-Rata Trap</h2>
+          <ul>
+            <li><strong>The $0 Pre-Tax IRA Rule:</strong> The IRS aggregates <em>all</em> Traditional, Rollover, SEP, and SIMPLE IRA balances on December 31 of the conversion year (your workplace 401(k) does <strong>not</strong> count).</li>
+            <li><strong>Clean Fix — Reverse Rollover:</strong> If you hold an old Rollover IRA, check whether your current employer 401(k) accepts incoming IRA rollovers ("reverse rollover") before December 31, 2027 to zero out your pre-tax IRA balance and unlock a tax-free Backdoor Roth.</li>
+            <li><strong>2027 Catch-Up Increase:</strong> The IRA age 50+ catch-up rises to <strong>$1,100</strong> in 2027, making the combined age 50+ IRA cap <strong>$8,600</strong>.</li>
+          </ul>
+        </aside>
+      </div>
+      <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const el = k => document.getElementById(k);
+        const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+        function render() {
+          const r = Max401k2027.calcRothIra2027({
+            filingStatus: el('i-st').value, magi: Number(el('i-magi').value),
+            age: Number(el('i-age').value), existingPreTaxIraBalance: Number(el('i-pre').value), marginalTaxRatePct: 24,
+          });
+          el('ik-max').textContent = fmt(r.maxContribution);
+          el('ik-dir').textContent = fmt(r.directAllowed);
+          el('ik-pr').textContent = r.taxableConversionPct.toFixed(1) + '%';
+          if (r.directAllowed === r.maxContribution) {
+            el('i-alert').innerHTML = `<div class="alert alert-ok"><strong>Full Direct Roth IRA Eligible:</strong> Your MAGI (${fmt(r.magi)}) is below the ${fmt(r.phaseOutStart)} phase-out start. You can contribute the full ${fmt(r.maxContribution)} directly.</div>`;
+          } else if (r.proRataClean) {
+            el('i-alert').innerHTML = `<div class="alert alert-ok"><strong>Clean Backdoor Roth Eligible:</strong> Direct limit is ${fmt(r.directAllowed)}, and with $0 existing pre-tax IRA balances, a ${fmt(r.maxContribution)} Backdoor Roth conversion has <strong>0% Pro-Rata tax drag</strong>.</div>`;
+          } else {
+            el('i-alert').innerHTML = `<div class="alert alert-danger"><strong>Form 8606 Pro-Rata Warning:</strong> With ${fmt(r.existingPreTaxIraBalance)} in existing pre-tax IRAs, <strong>${r.taxableConversionPct.toFixed(1)}%</strong> (${fmt(r.taxableConversionDollars)}) of a ${fmt(r.maxContribution)} Backdoor Roth conversion will be taxable (~${fmt(r.estimatedProRataTax)} at 24%). Consider a reverse rollover into your 401(k) first.</div>`;
+          }
+        }
+        ['i-st','i-magi','i-age','i-pre'].forEach(k => el(k).addEventListener('input', render));
+        render();
+      });
+      </script>
+    """
+    write_page("roth-ira-backdoor-2027/index.html", layout(
+        "2027 Roth IRA Phase-Out ($158k–$173k / $250k–$260k) & Backdoor Pro-Rata Calculator",
+        "Check 2027 Roth IRA income limits ($7,500 / $8,600 age 50+) and calculate IRS Form 8606 Backdoor Roth Pro-Rata tax exposure instantly.",
+        "/roth-ira-backdoor-2027/", "ira", ira_body
+    ))
+
+    # 2. 2027 HSA Calculator (IRS Rev. Proc. 2026-24)
+    hsa_body = """
+      <span class="badge">IRS Rev. Proc. 2026-24 · 2027 HSA Limits: $4,500 Individual / $9,000 Family</span>
+      <h1>2027 HSA Contribution Limit &amp; Triple-Tax Savings Calculator</h1>
+      <p class="lead">Calculate your exact remaining 2027 Health Savings Account (HSA) contribution room after employer seed money, plus the extra 7.65% FICA payroll tax bonus you capture by contributing through workplace Section 125 payroll deductions.</p>
+      <div class="bento">
+        <section class="card span-7">
+          <h2>Calculate Your 2027 HSA Room &amp; Tax Savings</h2>
+          <div class="form-grid">
+            <div><label for="h-cov">2027 HDHP Coverage Tier</label><select id="h-cov"><option value="family" selected>Family HDHP ($9,000 base)</option><option value="individual">Self-Only / Individual ($4,500 base)</option></select></div>
+            <div><label for="h-age">Age at End of 2027 (55+ adds $1,000)</label><input id="h-age" type="number" min="18" max="85" value="46" /></div>
+            <div><label for="h-emp">Employer 2027 HSA Contribution ($)</label><input id="h-emp" type="number" min="0" step="100" value="1000" /></div>
+            <div><label for="h-fed">Federal Marginal Tax Bracket (%)</label><input id="h-fed" type="number" min="10" max="37" value="24" /></div>
+            <div><label for="h-st">State Tax Rate (% — 0 if CA/NJ/No-Tax)</label><input id="h-st" type="number" min="0" max="13" step="0.5" value="5" /></div>
+            <div><label for="h-pay">Contributed via Workplace Payroll (Saves 7.65% FICA)?</label><select id="h-pay"><option value="yes" selected>Yes (Payroll Cafeteria Plan)</option><option value="no">No (Direct Bank Deposit)</option></select></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="lbl">Your Max 2027 Contribution</div><div class="val" id="hk-you" style="color:var(--accent);">—</div></div>
+            <div class="kpi"><div class="lbl">Immediate 2027 Tax Saved</div><div class="val" id="hk-tax">—</div></div>
+            <div class="kpi"><div class="lbl">20-Yr Tax-Free Value (7%)</div><div class="val" id="hk-fv">—</div></div>
+          </div>
+          <div id="hk-msg"></div>
+        </section>
+        <aside class="card span-5 prose">
+          <h2>2027 HSA Rules You Must Watch</h2>
+          <ul>
+            <li><strong>Employer Dollars Count Against Your Cap:</strong> Unlike a 401(k) match, employer HSA contributions reduce your personal contribution ceiling dollar-for-dollar. Contributing over $4,500 / $9,000 triggers a 6% annual IRS excess penalty.</li>
+            <li><strong>Age 55+ Catch-Up ($1,000):</strong> Each spouse aged 55+ on a family HDHP can contribute an extra $1,000, but each catch-up must go into that spouse's <em>own</em> separate HSA account.</li>
+            <li><strong>Medicare Cutoff:</strong> Stop HSA contributions 6 months prior to enrolling in Medicare Part A if delaying past age 65 (due to retroactive Part A coverage).</li>
+          </ul>
+        </aside>
+      </div>
+      <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const el = k => document.getElementById(k);
+        const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+        function render() {
+          const r = Max401k2027.calcHsa2027({
+            coverage: el('h-cov').value, age: Number(el('h-age').value),
+            employerContribution: Number(el('h-emp').value), marginalFedPct: Number(el('h-fed').value),
+            stateTaxPct: Number(el('h-st').value), viaPayrollFica: el('h-pay').value === 'yes', yearsInvested: 20, annualReturnPct: 7,
+          });
+          el('hk-you').textContent = fmt(r.yourMaxContribution);
+          el('hk-tax').textContent = fmt(r.immediateTaxSaved);
+          el('hk-fv').textContent = fmt(r.futureValueTaxFree);
+          el('hk-msg').innerHTML = `<div class="alert alert-ok"><strong>2027 Statutory Cap:</strong> ${fmt(r.totalCap)} total (${fmt(r.baseCap)} base + ${fmt(r.catchUp)} age 55+ catch-up). After ${fmt(r.employerContribution)} employer funding, set biweekly payroll HSA deduction to <strong>${fmt(r.yourMaxContribution / 26)} / paycheck</strong> (includes ${fmt(r.ficaBonusSaved)} FICA tax bonus).</div>`;
+        }
+        ['h-cov','h-age','h-emp','h-fed','h-st','h-pay'].forEach(k => el(k).addEventListener('input', render));
+        render();
+      });
+      </script>
+    """
+    write_page("hsa-2027/index.html", layout(
+        "2027 HSA Contribution Limit ($4,500 / $9,000 / $10,000) & Tax Savings Calculator",
+        "Official IRS Rev. Proc. 2026-24 HSA calculator for 2027. Subtract employer contributions, compute payroll FICA 7.65% savings, and project 20-year tax-free growth.",
+        "/hsa-2027/", "hsa", hsa_body
+    ))
+
+    # 3. 2027 Combined 403(b)/401(k) + Governmental 457(b) Double-Dip Calculator
+    dd_body = """
+      <span class="badge">Physicians, Faculty &amp; Public Employees · Up to $74,500 Employee Deferral in 2027</span>
+      <h1>2027 Combined 403(b) / 401(k) + Governmental 457(b) Double-Dip Calculator</h1>
+      <p class="lead">Unlike 401(k) and 403(b) plans—which share a single $25,500 IRS ceiling—an eligible <strong>457(b) deferred compensation plan has its own completely separate $25,500 limit</strong> in 2027. Eligible hospital, university, and government workers can legally defer up to <strong>$51,000</strong> (under 50), <strong>$68,000</strong> (50+), or <strong>$74,500</strong> (ages 60–63) in employee payroll deferrals alone.</p>
+      <div class="bento">
+        <section class="card span-7">
+          <h2>Compute Your 2027 Double-Dip Limit &amp; Tax Reduction</h2>
+          <div class="form-grid">
+            <div><label for="d-age">Your Age at End of 2027</label><input id="d-age" type="number" min="22" max="80" value="54" /></div>
+            <div><label for="d-sal">2027 Annual Compensation ($)</label><input id="d-sal" type="number" step="5000" value="240000" /></div>
+            <div><label for="d-tax">Combined Federal + State Marginal Rate (%)</label><input id="d-tax" type="number" min="10" max="50" value="35" /></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="lbl">403(b) / 401(k) Limit</div><div class="val" id="dk-a">—</div></div>
+            <div class="kpi"><div class="lbl">Separate 457(b) Limit</div><div class="val" id="dk-b">—</div></div>
+            <div class="kpi"><div class="lbl">Combined 2027 Max</div><div class="val" id="dk-tot" style="color:var(--accent);">—</div></div>
+          </div>
+          <div id="dk-out"></div>
+        </section>
+        <aside class="card span-5 prose">
+          <h2>Governmental vs. Non-Governmental 457(b) Warning</h2>
+          <ul>
+            <li><strong>Governmental 457(b) (Public Universities / State &amp; City Agencies):</strong> Held in trust for your benefit, eligible for age 50+ ($8,500) and age 60–63 ($11,750) catch-ups, and withdrawable <strong>penalty-free at any age</strong> upon separation from service.</li>
+            <li><strong>Non-Governmental 457(b) (Private Non-Profit Hospitals):</strong> Technically remains an employer asset subject to general creditors until distributed, does <em>not</em> offer standard age-50+ catch-up (only special 3-year pre-retirement catch-up), and often forces fixed distribution elections upon leaving the job. Always verify your plan's SPD!</li>
+          </ul>
+        </aside>
+      </div>
+      <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const el = k => document.getElementById(k);
+        const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+        function render() {
+          const r = Max401k2027.calc403b457b2027({ age: Number(el('d-age').value), salary: Number(el('d-sal').value), marginalTaxPct: Number(el('d-tax').value) });
+          el('dk-a').textContent = fmt(r.plan403bMax);
+          el('dk-b').textContent = fmt(r.plan457bMax);
+          el('dk-tot').textContent = fmt(r.combinedMax);
+          el('dk-out').innerHTML = `<div class="alert alert-ok"><strong>2027 Double-Dip Impact (${r.tierLabel}):</strong> Maxing both plans defers <strong>${fmt(r.effectiveCombined)}</strong> (${r.pctOfSalary}% of pay), cutting your 2027 taxable income and saving an estimated <strong>${fmt(r.estimatedTaxSaved)}</strong> in combined marginal taxes!</div>`;
+        }
+        ['d-age','d-sal','d-tax'].forEach(k => el(k).addEventListener('input', render));
+        render();
+      });
+      </script>
+    """
+    write_page("403b-457b-double-dip-2027/index.html", layout(
+        "2027 Combined 403(b) + 457(b) Double-Dip Calculator ($51,000 / $68,000 / $74,500)",
+        "Calculate your 2027 combined 403(b)/401(k) and governmental 457(b) double-dip retirement limit ($51,000 under 50, $68,000 age 50+, $74,500 ages 60–63).",
+        "/403b-457b-double-dip-2027/", "dd", dd_body
+    ))
+
+
 def build_seo_files() -> None:
     (PUBLIC / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n", encoding="utf-8")
     (PUBLIC / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     slugs = [
         "/", "/roth-catch-up-155k/", "/super-catch-up-60-63/", "/solo-401k-2027/",
+        "/roth-ira-backdoor-2027/", "/hsa-2027/", "/403b-457b-double-dip-2027/",
         "/2027-tax-brackets/", "/guide-irs-notice-2026-66/", "/about/", "/contact/", "/privacy/", "/disclaimer/",
     ]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for s in slugs:
-        pr = "1.0" if s in ("/", "/roth-catch-up-155k/", "/super-catch-up-60-63/", "/solo-401k-2027/") else "0.7"
+        pr = "1.0" if s in ("/", "/roth-catch-up-155k/", "/super-catch-up-60-63/", "/solo-401k-2027/", "/roth-ira-backdoor-2027/", "/hsa-2027/", "/403b-457b-double-dip-2027/") else "0.7"
         sm.append(f"  <url><loc>{BASE}{s}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>")
     sm.append("</urlset>\n")
     (PUBLIC / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
 
-    llms = f"""# Max401k 2027 — Official IRS Notice 2026-66 Retirement & Tax Calculators
+    llms = f"""# Max401k 2027 — Official IRS Notice 2026-66 & Rev. Proc. 2026-24 Calculators
 
-> Privacy-first, deterministic calculators for 2027 US 401(k) limits ($25,500 standard, $34,000 age 50+, $37,250 ages 60–63), the $155,000 Mandatory Roth Catch-Up FICA rule, Employer Match True-Up traps, and $75,000/$86,750 Solo 401(k) planning.
+> Privacy-first, deterministic calculators for 2027 US retirement & tax limits: 401(k) ($25,500 / $34,000 / $37,250), $155k Mandatory Roth Catch-Up, Solo 401(k) ($75,000 / $86,750), Roth IRA ($7,500 / $8,600), HSA ($4,500 / $9,000), and 403(b)+457(b) Double-Dip ($74,500).
 
 ## Tools & Guides
 - [2027 401(k) Paycheck & Match True-Up Calculator]({BASE}/)
 - [2027 Mandatory $155k Roth Catch-Up Tax Impact Calculator]({BASE}/roth-catch-up-155k/)
 - [2027 Age 60–63 Super Catch-Up ($11,750) Optimizer]({BASE}/super-catch-up-60-63/)
 - [2027 Solo 401(k) Self-Employed Calculator ($75,000 / $86,750)]({BASE}/solo-401k-2027/)
+- [2027 Roth IRA Phase-Out & Backdoor Pro-Rata Calculator]({BASE}/roth-ira-backdoor-2027/)
+- [2027 HSA Triple-Tax Calculator ($4,500 / $9,000)]({BASE}/hsa-2027/)
+- [2027 Combined 403(b) + 457(b) Double-Dip Calculator ($74,500)]({BASE}/403b-457b-double-dip-2027/)
 - [2027 Federal Income Tax Brackets Calculator]({BASE}/2027-tax-brackets/)
 - [Plain-English Guide to IRS Notice 2026-66]({BASE}/guide-irs-notice-2026-66/)
 """
@@ -788,6 +968,7 @@ if __name__ == "__main__":
     build_super_60_63()
     build_solo_401k()
     build_tax_brackets()
+    build_extra_high_cpc_tools()
     build_guide_and_trust_pages()
     build_seo_files()
     print("BUILD_MAX401K_2027_OK")
