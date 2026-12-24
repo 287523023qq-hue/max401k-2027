@@ -1,18 +1,31 @@
-# Max401k 2027 — 2027 401(k) Limit, $155k Mandatory Roth Catch-Up & Solo 401(k) Calculators
+# Max401k 2027 — Official IRS Notice 2026-66 & Rev. Proc. 2026-24 Calculators + Remote MCP Server
 
-Independent, 100% client-side US retirement and tax calculators built strictly on **IRS Notice 2026-66** (2027 tax year limits effective January 1, 2027).
+Independent, 100% deterministic US 2027 retirement & federal tax calculator suite — available both as a privacy-first 13-page web app and as an **Official MCP Registry Streamable HTTP Server (`cc.eu.gaoyaguo/us-retirement-2027`)**.
 
-- **Live Site**: https://max401k-2027.max401k-2027.workers.dev/
-- **Zero-Telemetry Privacy**: Every calculation runs locally in your browser (`public/calc2027.js`).
+- **Live Web App**: https://max401k-2027.max401k-2027.workers.dev/
+- **Zero-Install Remote MCP Endpoint**: `https://max401k-2027.max401k-2027.workers.dev/mcp` (Streamable HTTP JSON-RPC 2.0)
 
-## Verified 2027 IRS Notice 2026-66 Limits Covered
-- **Standard 401(k) / 403(b) / Governmental 457 Limit**: `$25,500`
-- **Age 50–59 & 64+ Catch-Up**: `$8,500` (`$34,000` total)
-- **Age 60–63 SECURE 2.0 Super Catch-Up**: `$11,750` (`$37,250` total)
-- **Mandatory Roth Catch-Up Prior-Year (2026) FICA Wage Threshold**: `$155,000`
-- **Total Defined Contribution 415(c) Limit (Solo 401(k))**: `$75,000` base (`$83,500` age 50+ / `$86,750` ages 60–63)
+## Verified 2027 IRS Figures Covered
+- **401(k) / 403(b) / 457(b)**: `$25,500` base / `$34,000` age 50+ / `$37,250` ages 60–63 Super Catch-Up + Employer Match True-Up Trap detection
+- **Mandatory Roth Catch-Up Threshold**: `$155,000` prior-year (2026) W-2 Box 3 FICA wages
+- **Solo 401(k) 415(c) Limit**: `$75,000` base / `$83,500` age 50+ / `$86,750` ages 60–63 (Schedule C & S-Corp)
+- **Roth IRA (`$7,500`/`$8,600`)**: `$158k–$173k` Single / `$250k–$260k` MFJ phase-out + Form 8606 Pro-Rata calculator
+- **HSA (IRS Rev. Proc. 2026-24)**: `$4,500` Individual / `$9,000` Family / `+$1,000` age 55+
+- **403(b) + Governmental 457(b) Double-Dip**: up to `$51,000` / `$68,000` / `$74,500`
 
-## Local Build & Verification
+## Connect via Remote MCP (Zero Install)
+
+```json
+{
+  "mcpServers": {
+    "us-retirement-2027": {
+      "url": "https://max401k-2027.max401k-2027.workers.dev/mcp"
+    }
+  }
+}
+```
+
+## Local Build & Tests
 
 ```bash
 python3 scripts/build_site.py
